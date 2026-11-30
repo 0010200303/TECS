@@ -178,6 +178,7 @@ def parse_vtk_legacy(filepath):
                 arr_name = hdr_parts[0]
                 arr_num_comp = int(hdr_parts[1])
                 arr_num_tup = int(hdr_parts[2])
+                arr_type = hdr_parts[3] if len(hdr_parts) > 3 else "float"
                 arr_dtype = _VTK_DTYPE.get(arr_type.lower(), np.float64)
                 arr_vals = []
                 while len(arr_vals) < arr_num_tup * arr_num_comp:
@@ -189,10 +190,13 @@ def parse_vtk_legacy(filepath):
                         arr_vals.extend(int(v) for v in block.split())
                     else:
                         arr_vals.extend(float(v) for v in block.split())
-                data[arr_name] = np.array(
+                arr = np.array(
                     arr_vals[:arr_num_tup * arr_num_comp],
                     dtype=arr_dtype
-                ).reshape(-1, arr_num_comp)
+                )
+                if arr_num_comp > 1:
+                    arr = arr.reshape(-1, arr_num_comp)
+                data[arr_name] = arr
 
     return data
 

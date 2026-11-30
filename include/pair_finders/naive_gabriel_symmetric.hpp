@@ -37,7 +37,7 @@ namespace tecs::pair_finders {
     using positions_view_type = PositionsView;
 
     struct Settings {
-      Scalar gabriel_coefficient = Scalar(0.8);
+      Scalar gabriel_coefficient = Scalar(1.0);
     };
 
     /**

@@ -18,7 +18,7 @@ namespace tecs::pair_finders {
     using Grid = acceleration::Grid<Vector, PositionsView>;
 
     struct Settings {
-      Scalar gabriel_coefficient = Scalar(0.8);
+      Scalar gabriel_coefficient = Scalar(1.0);
       Vector min_bounds = Vector(-20);
       Vector max_bounds = Vector( 20);
       Scalar bin_size_scale = Scalar(1);
